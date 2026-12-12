@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "COVID-19 US Tracking Sample Project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d94c4de3-e127-4dfa-8326-b9984a28b302"
+  }
+}

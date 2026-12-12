@@ -1,0 +1,65 @@
+table Table
+	lineageTag: cc436ad7-7495-4013-9261-b6cd8ded698a
+
+	measure Methodology =
+			"This interactive feature aggregates data from the Centers for Disease Control and Prevention (CDC), state- and local-level public health agencies. County-level data is confirmed by referencing state and local agencies directly.
+			
+			Source: USAFacts"
+		lineageTag: de486d93-a7c1-4516-82a8-e8ac637df781
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure Notes =
+			"New York* covers 5 counties (Bronx, Kings, New York, Queens, Richmond), not New York county.
+			
+			City of St. Louis was renamed to St. Louis City.
+			
+			City and Borough of Juneau was renamed to Juneau Borough.
+			
+			Municipality of Anchorage was renamed to Anchorage.
+			
+			Jackson County includes other portions of Kansas City.
+			
+			
+			Source: USAFacts"
+		lineageTag: fa55d0e2-5b6c-4460-a2a5-be05334bd142
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Terms of use' = "This report and data are provided " & """" & "as is" & """" & ", " & """" & "with all faults" & """" & ", and without warranty of any kind. Microsoft gives no express warranties or guarantees and expressly disclaims all implied warranties, including merchantability, fitness for a particular purpose, and non-infringement."
+		lineageTag: a81e6a38-53c5-4308-9f5c-af7c3e6059f2
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Metric
+		dataType: string
+		lineageTag: 39fe73dc-0e60-444c-9545-1e8d4b571409
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 9de5d1b3-13d3-41f8-b079-49bdb555e189
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table-014a30af-502f-48fd-98ad-986611bf42ec = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcs7PS8ssyk1NUXBOLE4tVtJRMlSK1YlWcklNLMkAcY3AXJCkgltiSWJOZkmlQlBiSSpQylgpNhYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type text) meta [Serialized.Text = true]) in type table [Metric = _t, Order = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Metric", type text}, {"Order", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

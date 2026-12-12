@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "COVID-19 US Tracking Sample Project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27aee1eb-1198-4c5b-ac9e-4fb3034b5690"
+  }
+}

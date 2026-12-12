@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "artifacts": [
+    {
+      "report": {
+        "path": "COVID-19 US Tracking Sample Project.Report"
+      }
+    }
+  ],
+  "settings": {}
+}

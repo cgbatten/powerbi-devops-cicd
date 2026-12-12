@@ -1,0 +1,40 @@
+table 'COVID measures'
+	lineageTag: 79bfd96a-905e-414b-919f-144e66704743
+
+	measure 'Total confirmed cases' = SUM('COVID'[Daily cases])
+		formatString: #,0
+		lineageTag: 52760aac-28f0-4d43-80ae-813815134d2c
+
+	measure 'Total deaths' = SUM(COVID[Daily deaths])
+		formatString: #,0
+		lineageTag: a55382bf-dad9-43ea-ba39-d9ed9eb98669
+
+	measure 'Case fatality rate' = ```
+			DIVIDE([Total deaths],[Total confirmed cases])
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0408fc99-78cc-4ab5-b547-eec7209ad5d0
+
+	measure 'Confirmed cases' = SUM('COVID'[Cases])
+		formatString: #,0
+		lineageTag: b933c8e8-27b4-4d84-9e9e-54018ef6448c
+
+	measure Deaths = SUM('COVID'[Deaths])
+		formatString: #,0
+		lineageTag: 369e01d8-637d-475a-a58e-e0e928cd90f6
+
+	partition 'COVID measures-b4337b49-e425-4b90-acb0-30bb0500cb95' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
